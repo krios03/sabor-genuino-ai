@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo-siguapollos.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SiguaPollos & Asados - POS</title>
+    <style>
+      ::placeholder { color: #6C757D !important; opacity: 1 !important; }
+    </style>
+    <script>
+      // Pre-carga colores desde localStorage ANTES de Tailwind para evitar flash
+      (function() {
+        try {
+          var config = JSON.parse(localStorage.getItem('sabor-genuino-config'));
+          if (config && config.themeColors) {
+            var c = config.themeColors;
+            // Corrección automática de contraste bajo
+            if (c.textLight === '#ADB5BD') c.textLight = '#6C757D';
+            var r = document.documentElement;
+            if (c.primary) r.style.setProperty('--color-primary', c.primary);
+            if (c.secondary) r.style.setProperty('--color-secondary', c.secondary);
+            if (c.background) r.style.setProperty('--color-background', c.background);
+            if (c.textMain) r.style.setProperty('--color-text-main', c.textMain);
+            if (c.textLight) r.style.setProperty('--color-text-light', c.textLight);
+            if (c.danger) r.style.setProperty('--color-danger', c.danger);
+            if (c.success) r.style.setProperty('--color-success', c.success);
+            if (c.info) r.style.setProperty('--color-info', c.info);
+            r.style.setProperty('--color-surface-dark', '#2B2B2B');
+            r.style.setProperty('--color-primary-hover', '#8B3220');
+          }
+        } catch(e) {}
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary': 'var(--color-primary, #AF3F27)',
+              'primary-hover': 'var(--color-primary-hover, #8B3220)',
+              'secondary': 'var(--color-secondary, #F4EDE1)',
+              'background': 'var(--color-background, #FFFFFF)',
+              'surface-dark': 'var(--color-surface-dark, #2B2B2B)',
+              'text-main': 'var(--color-text-main, #212529)',
+              'text-light': 'var(--color-text-light, #6C757D)',
+              'danger': 'var(--color-danger, #DC2626)',
+              'success': 'var(--color-success, #16A34A)',
+              'info': 'var(--color-info, #2563EB)',
+            },
+            fontFamily: {
+              'display': ['"Bebas Neue"', 'Impact', 'sans-serif'],
+              'body': ['Montserrat', 'sans-serif'],
+            },
+            borderRadius: {
+              'none': '0px',
+              'sm': '0px',
+              'md': '0px',
+              'lg': '0px',
+              'xl': '0px',
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+
+</head>
+  <body class="bg-surface-dark font-body text-secondary">
+    <script>window.onerror=function(m,s,l,c,e){document.getElementById('root').textContent='ERROR: '+m+' ['+s+':'+l+']';};</script>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

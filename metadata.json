@@ -1,0 +1,17 @@
+{
+  "name": "SiguaPollos POS",
+  "description": "POS system for SiguaPollos & Asados, the best grilled chicken in Siguatepeque, Honduras.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "AI Chatbot",
+    "Menu Management",
+    "Order Management",
+    "POS System",
+    "Financial Tracking",
+    "Delivery Management",
+    "Employee Management"
+  ]
+}
